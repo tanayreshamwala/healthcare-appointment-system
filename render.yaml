@@ -1,0 +1,17 @@
+# Render configuration for backend deployment
+# This file is optional - you can also configure everything in Render Dashboard
+services:
+  - type: web
+    name: healthcare-appointment-backend
+    env: node
+    region: oregon  # Change to your preferred region
+    plan: free  # Change to 'starter' or 'standard' for production
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      # Add MONGODB_URI in Render Dashboard (don't put secrets in this file)
+
